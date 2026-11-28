@@ -134,5 +134,6 @@
 	"reclaimed" : "Recykling",
 	"build_progress" : "skonstruowane",
 	"replay_controls_speed_max" : "MAKS",
-	"close_menu" : "Zewrzeć"
+	"close_menu" : "Zewrzeć",
+	"freemetal" : "Pozostała wartość jednostki bezpłatnej:"
 }

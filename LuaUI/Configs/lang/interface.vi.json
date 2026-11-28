@@ -110,5 +110,6 @@
 	"reclaimed" : "reclaimed",
 	"build_progress" : "built",
 	"replay_controls_speed_max" : "MAX",
-	"close_menu" : "Close"
+	"close_menu" : "Close",
+	"freemetal" : "Giá trị đơn vị miễn phí còn lại:"
 }

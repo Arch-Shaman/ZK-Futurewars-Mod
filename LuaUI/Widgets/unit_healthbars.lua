@@ -102,6 +102,7 @@ local messages = {
 	sensorsteal = "Sensors hacked",
 	sensortag = "Unit Tracked",
 	acronyms_second = "sec",
+	freemetal = "Free metal remaining:",
 }
 
 local function languageChanged ()
@@ -366,6 +367,7 @@ local barColors = {
 	fuel           = { 0.70, 0.30, 0.00, barAlpha },
 	slow           = { 0.50, 0.10, 0.70, barAlpha },
 	goo            = { 0.40, 0.40, 0.40, barAlpha },
+	freemetal      = { 0.50, 0.50, 0.50, barAlpha },
 	shield         = { 0.30, 0.0, 0.90, barAlpha },
 	tank           = { 0.10, 0.20, 0.90, barAlpha },
 	tele           = { 0.00, 0.60, 0.60, barAlpha },
@@ -639,6 +641,7 @@ local function CacheUnitInfo(unitDefID)
 		bpoverdrivebonus = tonumber(ud.customParams.bp_overdrive_bonus),
 		dynamicComm   = ud.customParams.dynamic_comm ~= nil or ud.customParams.level ~= nil,
 		hasDrones     = ud.customParams.dynamic_comm ~= nil or ud.customParams.level ~= nil or carrierDefs[unitDefID],
+		isFactory     = ud.isFactory,
 	}
 	
 	for i = 1, #ud.weapons do
@@ -1163,7 +1166,14 @@ function DrawUnitInfos(unitID, unitDefID)
 			barDrawer.AddBar(addTitle and messages.goo_bar, gooState, "goo", (addPercent and floor(gooState*100) .. '%'))
 		end
 	end
-	
+	--// Free metal
+	if ci.isFactory then
+		local freeMetal = GetUnitRulesParam(unitID, "freemetal")
+		if freemetal then
+			local startMetal = GetUnitRulesParam(unitID, "freemetalstart")
+			barDrawer.AddBar(addTitle and messages.freemetal .. " " .. freeMetal, freeMetal / startMetal, "freemetal", '')
+		end
+	end
 	--// JUMPJET
 	if ci.canJump then
 		local jumpReload = GetUnitRulesParam(unitID, "jumpReload")

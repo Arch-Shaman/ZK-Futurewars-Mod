@@ -14,7 +14,7 @@ function gadget:GetInfo()
 	}
 end
 
-include("LuaRules/Configs/start_facplops.lua")
+local ploppableDefs = include("LuaRules/Configs/start_facplops.lua")
 
 local spGetAllUnits = Spring.GetAllUnits
 local spGetUnitRulesParam = Spring.GetUnitRulesParam
@@ -48,6 +48,11 @@ local CampaignSafety = false
 if VFS.FileExists("mission.lua") or campaignBattleID then
 	CampaignSafety = true -- don't turn off the UnitCreated callin just in case. This can be removed later on when these changes are stable.
 end
+
+local initialFreeMetal = modOptions and tonumber(modOptions.initial_free_metal) or 0
+local aimetal = modOptions and tonumber(modOptions.ai_free_metal) or 0
+local isFreeMetalEnabled = initialFreeMetal > 0 or aimetal > 0
+Spring.Echo("[FacPlop]: Enabled rapid escalation: " .. tostring(isFreeMetalEnabled))
 	
 function GG.GiveFacplop(unitID) -- no longer deprecated due to how ShamanPlop's automatic shutoff works. Could become a global instead via Script.LuaRules.GiveFacPlop but this would involve rewriting who knows how many missions.
 	facplopsremaining = facplopsremaining + 1
@@ -76,6 +81,16 @@ function gadget:UnitCreated(unitID, unitDefID, unitTeam, builderID)
 		local x, y, z = spGetUnitPosition(unitID)
 		GG.Lagmonitor.RegisterFacPlop(unitID, builderID)
 		spSpawnCEG("teleport_in", x, y, z)
+		local _, _, _, isAI = Spring.GetTeamInfo(unitTeam, false)
+		if isFreeMetalEnabled then
+			if isAI and aimetal > 0 then
+				Spring.Echo("[Facplop]: Added " .. aimetal .. " to " .. unitID)
+				GG.SetUnitFreeMetal(unitID, aimetal)
+			elseif initialFreeMetal > 0 then
+				Spring.Echo("[Facplop]: Added " .. initialFreeMetal .. " to " .. unitID)
+				GG.SetUnitFreeMetal(unitID, initialFreeMetal)
+			end
+		end
 		-- This is obsolete, but still live. See ZKDev chat.
 		--[[local _, playerID, _, isAI, _, allyTeam = spGetTeamInfo(unitTeam, false)
 		local facname = UnitDefs[unitDefID].name

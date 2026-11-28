@@ -102,5 +102,6 @@
 	"reclaimed" : "riciclato",
 	"build_progress" : "costruito",
 	"replay_controls_speed_max" : "MASSIMO",
-	"close_menu" : "Chiudere"
+	"close_menu" : "Chiudere",
+	"freemetal" : "Valore residuo delle unità libere:"
 }
