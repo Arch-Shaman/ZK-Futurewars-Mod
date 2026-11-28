@@ -24,13 +24,13 @@ Spring.Echo("pfForceSingleThreaded", pfForceSingleThreaded)
 Spring.Echo("forceSingleThreaded", forceSingleThreaded)
 Spring.Echo("Memory limit: " .. luaallocation .. "MB")
 
-local pathExperiment = true
+local pathExperiment = false
 local pathfinder = Spring.GetModOptions().pathfinder or "qtpfs"
 if Script.IsEngineMinVersion and Script.IsEngineMinVersion(2025, 3, 0) and (pathfinder == "qtpfs") then
 	pathExperiment = true
-	Spring.Echo("pathfinderSelection pathWithQtpfs (Enforced)")
+	Spring.Echo("pathfinderSelection pathWithQtpfs")
 else
-	Spring.Echo("pathfinderSelection pathWithOld - Disabled (Due to desyncs on current engine)")
+	Spring.Echo("pathfinderSelection pathWithOld")
 end
 
 local modrules  = {
@@ -48,12 +48,21 @@ local modrules  = {
 		forceCollisionAvoidanceSingleThreaded  = forceSingleThreaded,
 	},
 	
+	guard = {
+		guardRecalculateThreshold = 100.0,    -- Distance that a guardee must move before the guard goal is recalculated
+		guardStoppedProximityGoal = 120.0,     -- Distance that a guardian will stop at nearing a stopped guardee
+		guardStoppedExtraDistance = 40.0,     -- The extra distance a guardian will keep from a stopped guardee
+		guardMovingProximityGoal = 160.0,     -- Distance the guardian is considered to be in guarding range and will match the velocity
+		guardMovingIntervalMultiplier = 3, -- A multiplier for the moving goal while guarding, smaller values will result in higher detail movement but more performance cost
+		guardInterceptionLimit = 128.0,       -- Limit for the intercept when a guardian is not in guarding range
+	},
+	
 	construction = {
 		constructionDecay = false; -- defaults to true
 		constructionDecayTime	= 6.66;	-- defaults to 6.66
 		constructionDecaySpeed = 0.03;	-- defaults to 0.03
 	},
-
+	
 	damage = {
 		debris = 20,
 	},
@@ -104,6 +113,7 @@ local modrules  = {
 			losMipLevel = 2,  -- defaults to 1
 			losMul      = 1,  -- defaults to 1
 			airMipLevel = 2,  -- defaults to 2
+			radarMipLevel = 2, -- defaults to 2
 		},
 	},
 
