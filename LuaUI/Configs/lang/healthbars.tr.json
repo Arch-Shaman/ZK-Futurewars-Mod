@@ -18,5 +18,6 @@
 	"goo_bar" : "goo",
 	"jump_bar" : "Zıpla",
 	"resurrect_bar" : "Yeniden canlan",
-	"reclaim_bar" : "Yeniden al"
+	"reclaim_bar" : "Yeniden al",
+	"free_metal" : "Kalan ücretsiz birim değeri:"
 }
