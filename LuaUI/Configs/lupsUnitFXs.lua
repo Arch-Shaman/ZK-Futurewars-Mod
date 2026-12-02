@@ -1,5 +1,33 @@
 -- note that the order of the MergeTable args matters for nested tables (such as colormaps)!
 
+function MergeTable(table1,table2)
+	if not table1 then
+		return table2
+	end
+	if not table2 then
+		return table1
+	end
+	local result = {}
+	for i,v in pairs(table2) do
+		if (type(v)=='table') then
+			result[i] = MergeTable(v,{})
+		else
+			result[i] = v
+		end
+	end
+	for i,v in pairs(table1) do
+		if (result[i]==nil) then
+			if (type(v)=='table') then
+				if (type(result[i])~='table') then result[i] = {} end
+				result[i] = MergeTable(v,result[i])
+			else
+				result[i] = v
+			end
+		end
+	end
+	return result
+end
+
 local presets = {
 	commandAuraRed = {
 		{class='StaticParticles', options=commandCoronaRed},
@@ -51,11 +79,11 @@ local presets = {
 	},
 }
 
-effectUnitDefs = {
+local effectUnitDefs = {
 	--// FUSIONS //--------------------------
 	energysingu = {
 		{class='Bursts', options=energysinguBursts},
-		{class='StaticParticles', options=energysinguCorona},
+		{class='StaticParticles', options=MergeTable(energysinguCorona, {piece="energyball", sizeScaleParam="ballSwell"})},
 		--{class='ShieldSphere', options=energysinguShieldSphere},
 		--{class='ShieldJitter', options={layer=-16, life=math.huge, pos={0,58.9,0}, size=100, precision=22, strength = 0.001, repeatEffect=true}},
 		{class='GroundFlash', options=groundFlashOrange},
@@ -98,6 +126,10 @@ effectUnitDefs = {
 	
 	--{class='ShieldJitter', options={delay=0, life=math.huge, pos={0,15,0}, size=355, strength = .001, precision=50, repeatEffect=true, quality = 1, onActive = true}},
 --	{class='ShieldSphere', options={piece="base", life=math.huge, size=360, pos={0,-15,0}, colormap1 = {{0.95, 0.1, 0.95, 0.2}}, repeatEffect=true}},
+	},
+	statictempshield = {
+		{class='Bursts', options=staticshieldBurstsSmall},
+		{class='ShieldSphere', options= staticshieldBallSmall},
 	},
 	shieldfelon = {
 	--{class='Bursts', options=MergeTable({piece="lpilot"},staticshieldBursts)},
@@ -287,6 +319,9 @@ effectUnitDefs = {
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=3, length=14, piece="rjet", onActive=true, emitVector = {0, 1, 0}, noIconDraw = true}},
 	},
 
+	gunshipbomb = {
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=20, piece="exhaust", onActive=true, noIconDraw = true}},
+	},
 	gunshipraid = {
 		{class='Ribbon', options={width=1, size=10, piece="lfx", noIconDraw = true}},
 		{class='Ribbon', options={width=1, size=10, piece="rfx", noIconDraw = true}},
@@ -304,6 +339,12 @@ effectUnitDefs = {
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=4, length=32, piece="mjet", onActive=true, noIconDraw = true}},
 	},
 	bomberstrike = {
+		{class='AirJet', options={color={0.1,0.4,0.6}, width=3.5, length=25, piece="exhaustl", onActive=true, noIconDraw = true}},
+		{class='AirJet', options={color={0.1,0.4,0.6}, width=3.5, length=25, piece="exhaustr", onActive=true, noIconDraw = true}},
+		{class='Ribbon', options={width=1, size=10, piece="wingl", noIconDraw = true}},
+		{class='Ribbon', options={width=1, size=10, piece="wingr", noIconDraw = true}},
+	},
+	planesupport = {
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=3.5, length=25, piece="exhaustl", onActive=true, noIconDraw = true}},
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=3.5, length=25, piece="exhaustr", onActive=true, noIconDraw = true}},
 		{class='Ribbon', options={width=1, size=10, piece="wingl", noIconDraw = true}},
@@ -328,6 +369,10 @@ effectUnitDefs = {
 		{class='Ribbon', options={width=1, piece="wingtip1", noIconDraw = true}},
 		{class='Ribbon', options={width=1, piece="wingtip2", noIconDraw = true}},
 	},
+	gunshipskirm = {
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=22, baseLength = 6, piece="thrust1", onActive=true, noIconDraw = true}},
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=22, baseLength = 6, piece="thrust2", onActive=true, noIconDraw = true}},
+	},
 	gunshipcon = {
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=4, length=25, piece="ExhaustForwardRight", onActive=true, emitVector = {0, 0, -1}, noIconDraw = true}},
 		{class='AirJet', options={color={0.1,0.4,0.6}, width=4, length=25, piece="ExhaustForwardLeft", onActive=true, emitVector = {0, 0, -1}, noIconDraw = true}},
@@ -343,6 +388,9 @@ effectUnitDefs = {
 	},
 	planeheavyfighter = {
 		-- jets done in gadget
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=55, piece="thrust1", onActive=true, noIconDraw = true}},
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=55, piece="thrust2", onActive=true, noIconDraw = true}},
+		{class='AirJet', options={color={0.6,0.1,0.0}, width=3.5, length=55, piece="thrust3", onActive=true, noIconDraw = true}},
 		{class='Ribbon', options={width=1, size=8, piece="wingtip1", noIconDraw = true}},
 		{class='Ribbon', options={width=1, size=8, piece="wingtip2", noIconDraw = true}},
 	},
@@ -355,6 +403,7 @@ effectUnitDefs = {
 		{class='StaticParticles', options=MergeTable(teleCorona, {piece="agrav3", onActive=true})},
 		{class='ShieldSphere', options=MergeTable(teleShieldSphere, {piece="agrav4", onActive=true})},
 		{class='StaticParticles', options=MergeTable(teleCorona, {piece="agrav4", onActive=true})},
+		{class='AirJet', options={color={0.2,0.4,0.8}, width=8, length=35, baseLength = 9, piece="engineEmit", onActive=true, noIconDraw = true}},
 	},
 	gunshiptrans = {
 		{class='AirJet', options={color={0.2,0.4,0.8}, width=3.5, length=22, piece="engineEmit", onActive=true}},
@@ -476,3 +525,5 @@ for i=1,#UnitDefs do
 		end
 	end
 end
+
+return effectUnitDefs
