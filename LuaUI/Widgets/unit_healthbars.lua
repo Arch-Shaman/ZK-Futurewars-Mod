@@ -1168,9 +1168,10 @@ function DrawUnitInfos(unitID, unitDefID)
 	end
 	--// Free metal
 	if ci.isFactory then
-		local freeMetal = GetUnitRulesParam(unitID, "freemetal")
-		if freemetal then
+		local freeMetal = GetUnitRulesParam(unitID, "freemetal") or 0
+		if freeMetal > 5 then -- don't worry about small amounts.
 			local startMetal = GetUnitRulesParam(unitID, "freemetalstart")
+			freeMetal = math.ceil(freeMetal) -- round up.
 			barDrawer.AddBar(addTitle and messages.freemetal .. " " .. freeMetal, freeMetal / startMetal, "freemetal", '')
 		end
 	end

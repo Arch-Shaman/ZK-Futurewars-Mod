@@ -49,8 +49,8 @@ if VFS.FileExists("mission.lua") or campaignBattleID then
 	CampaignSafety = true -- don't turn off the UnitCreated callin just in case. This can be removed later on when these changes are stable.
 end
 
-local initialFreeMetal = modOptions and tonumber(modOptions.initial_free_metal) or 0
-local aimetal = modOptions and tonumber(modOptions.ai_free_metal) or 0
+local initialFreeMetal = modOptions and tonumber(modOptions.initial_free_metal) or 800
+local aimetal = modOptions and tonumber(modOptions.ai_free_metal) or 800
 local isFreeMetalEnabled = initialFreeMetal > 0 or aimetal > 0
 Spring.Echo("[FacPlop]: Enabled rapid escalation: " .. tostring(isFreeMetalEnabled))
 	
