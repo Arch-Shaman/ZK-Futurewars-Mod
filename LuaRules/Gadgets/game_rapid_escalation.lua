@@ -16,7 +16,7 @@ end
 
 local freeMetalUnits = {}
 local freeMetalUnitsCount = 0
-local unitCosts = {metal = 0, energy = 0}
+local unitCosts = {metal = 1, energy = 1}
 local on = false
 
 local spSetUnitCosts = Spring.SetUnitCosts
@@ -29,9 +29,9 @@ local freeUnits = {}
 
 local modoptions = Spring.GetModOptions()
 
-local initialFreeMetal = modoptions and modoptions.initial_free_metal or 0
+local initialFreeMetal = modoptions and modoptions.initial_free_metal or 800
 local freeMetalSpeed = modoptions and modoptions.free_metal_speed or 10
-local aimetal = modoptions and modoptions.ai_free_metal or 0
+local aimetal = modoptions and modoptions.ai_free_metal or 800
 
 local function FreemetalCountsChanged()
 	if not on and freeMetalUnitsCount > 0 then
@@ -51,17 +51,18 @@ end
 
 function gadget:AllowUnitBuildStep(builderID, builderTeam, unitID, unitDefID, part)
 	if (freeMetalUnits[builderID] or freeUnits[unitID]) and part > 0 then
+		local freeFactory = freeMetalUnits[builderID] and builderID or freeUnits[unitID]
 		local health, maxHealth, _, _, unitBuildProgress = spGetUnitHealth(unitID)
 		local unitDef = UnitDefs[unitDefID]
 		local cost = unitDef.metalCost
-		local has = freeMetalUnits[builderID]
+		local has = freeMetalUnits[freeFactory]
 		local toDo = part * freeMetalSpeed
 		if toDo + unitBuildProgress > 1 then
 			toDo = 1 - unitBuildProgress
 		end
-		local haxBuildProgress = toDo - part
-		local use = cost * (haxBuildProgress + part)
-		Spring.Echo("Using " .. use .. " free metal.")
+		local haxBuildProgress = toDo
+		local use = cost * haxBuildProgress
+		--Spring.Echo("Using " .. use .. " free metal.")
 		if use > has then
 			haxBuildProgress = (has / use) * haxBuildProgress
 			use = has
@@ -73,20 +74,20 @@ function gadget:AllowUnitBuildStep(builderID, builderTeam, unitID, unitDefID, pa
 			spSetUnitHealth(unitID, setUnitHealthTable)
 		end
 		if has == 0 then
-			freeMetalUnits[freeUnits[unitID]] = nil
+			freeMetalUnits[freeFactory] = nil
 			freeUnits[unitID] = nil
 			freeMetalUnitsCount = freeMetalUnitsCount - 1
 			FreemetalCountsChanged()
-			spSetUnitRulesParam(unitID, "freemetal", nil, IN_LOS)
-			spSetUnitRulesParam(unitID, "freemetalstart", nil, IN_LOS)
+			spSetUnitRulesParam(unitID, "freemetal", 0, IN_LOS)
 			if part + haxBuildProgress + unitBuildProgress < 1.0 then
 				local costs = {metal = cost, energy = cost}
 				spSetUnitCosts(unitID, costs)
 			end
 		else
-			freeMetalUnits[builderID] = has - use
-			spSetUnitRulesParam(unitID, "freemetal", freeMetalUnits[builderID], IN_LOS)
+			freeMetalUnits[freeFactory] = has
+			spSetUnitRulesParam(freeFactory, "freemetal", freeMetalUnits[freeFactory], IN_LOS)
 		end
+		return false
 	end
 	return true
 end
@@ -103,7 +104,6 @@ end
 
 function gadget:UnitCreated(unitID, unitDefID, unitTeam, builderID)
 	if freeMetalUnits[builderID] then
-		Spring.Echo("Free unit from " .. builderID)
 		spSetUnitCosts(unitID, unitCosts)
 		freeUnits[unitID] = builderID
 	end
