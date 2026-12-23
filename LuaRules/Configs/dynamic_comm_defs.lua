@@ -2206,6 +2206,30 @@ local moduleDefs = {
 		end
 	},
 	{
+		name = "module_capray_reload",
+		humanName = "Redundant Arrays",
+		description = "Description handled by luaui.",
+		image = moduleImagePath .. "module_additionalrelays.png",
+		limit = 5,
+		cost = 400 * COST_MULT,
+		requireLevel = 4,
+		slotType = "module",
+		requireChassis = {"support"},
+		requireOneOf = {"commweapon_capray"},
+		effectPriority = 4,
+		applicationFunction = function (modules, sharedData)
+			local caprayTable = {
+				[1] = 240,
+				[2] = 120,
+				[3] = 60,
+				[4] = 30,
+				[5] = 1,
+			} -- In frames, level 5 "removes" the reloadtime.
+			sharedData.caprayreload = (sharedData.caprayreload or 0) + 1
+			sharedData.caprayreloadTime = caprayTable[sharedData.caprayreload]
+		end
+	},
+	{
 		name = "module_rocketrangereducer",
 		humanName = "Explosive Rocket Fuel",
 		description = "Reduces base range (before range boosters) by 11.5%. Base damage (before damage boosters) is increased by 25%.\nArtillery Exclusive.",
