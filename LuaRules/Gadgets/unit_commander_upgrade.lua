@@ -132,10 +132,20 @@ local names = {
 	"Kalsarikannit moment",
 	"Captain obvious",
 	"Major stupidity",
+	-- Yet More Commander Names
+	"Not A Big Fan of the Government", -- helldivers meme
+	"I'm in danger",
+	"I'm THE danger",
+	"Fox in Sky", -- Ancient spring meme, made more PG
+	"Tax collector",
+	"China will not forget me!", -- CNC Generals voice line
+	"Lobster Catacombs", -- Ancient ZK meme
+	"Lobster Griller", -- Ancient zk meme (It's still going..)
 	-- Shamelessly stolen from Users --
 	"Ukraine BM", -- User: Ukraine
 	"ICE COLD BUT HOT", -- User: Ukraine
 	"StrikeFreedom", -- User: vesves
+	"Burning Fortress", -- User: yuuji333
 	"Yeye", -- User: Yeye77
 	"TEDIOUS SCROLLING", -- User: Kapy
 	"THE INEVITABLE END", -- User: Kapy
@@ -163,6 +173,8 @@ local names = {
 	"Superbuild", -- User: Saber
 	"smashy smashy robots", -- User: rifqifajarzain, but Shaman meme!
 	"Rifqi", -- User: rifqifajarzain
+	"Space Combat", -- User: Dasupahplayer
+	"Peperoncino", -- User: syuumu
 }
 
 local zombienames = {
