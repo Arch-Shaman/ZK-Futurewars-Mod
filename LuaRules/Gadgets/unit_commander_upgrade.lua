@@ -299,7 +299,7 @@ for _, eud in pairs (UnitDefs) do
 	end
 end
 
-local commAreaShield = WeaponDefNames["shieldshield_cor_shield_small"]
+local commAreaShield = WeaponDefNames["1_commweapon_areashield"]
 
 local commAreaShieldDefID = {
 	maxCharge = commAreaShield.shieldPower,
