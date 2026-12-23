@@ -275,7 +275,8 @@ if gadgetHandler:IsSyncedCode() then
 		
 		-- check damage (armourmod, range falloff) if enabled
 		local def = captureWeaponDefs[weaponID]
-		local newCaptureDamage = def.captureDamage
+		local bonusDamage = spGetUnitRulesParam(attackerID, "comm_damage_mult") or 1
+		local newCaptureDamage = def.captureDamage * bonusDamage
 		if def.scaleDamage then
 			newCaptureDamage = newCaptureDamage * (damage/def.baseDamage)
 		end
