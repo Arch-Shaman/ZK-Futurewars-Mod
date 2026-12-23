@@ -3,6 +3,7 @@ name: Suggestion
 about: Suggest an addition or change
 title: ''
 labels: Suggestion
+type: Feature
 assignees: ''
 
 ---

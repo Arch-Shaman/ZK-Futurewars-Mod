@@ -2,7 +2,7 @@
 name: Bug report
 about: This issue is about a bug or some problem
 title: ''
-labels: Bug
+type: Bug
 assignees: ''
 
 ---

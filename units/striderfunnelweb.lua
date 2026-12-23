@@ -46,7 +46,7 @@ return {
 		movementClass          = "TKBOT4",
 		noAutoFire             = false,
 		noChaseCategory        = "TERRAFORM FIXEDWING GUNSHIP SATELLITE SUB",
-		objectName             = "funnelweb.dae",
+		objectName             = "funnelweb.s3o",
 		radarDistance          = 2200,
 		radarEmitHeight        = 32,
 		onoffable              = true,
