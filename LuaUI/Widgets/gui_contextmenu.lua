@@ -1090,7 +1090,16 @@ local function weapons2Table(cells, ws, unitID, bombletCount, recursedWepIds, de
 				AddEntryToCells(localization.disrupts_shields .. ":", layer + 1, numformat(tonumber(cp.shield_disruption) / 30, 1) .. localization.acronyms_second, cells)
 			end
 			if cp.post_capture_reload then
-				AddEntryToCells(localization.stats_reload .. ':', layer + 1, numformat (tonumber(cp.post_capture_reload)/30,2) .. localization.acronyms_second, cells)
+				local reloadTime
+				if isCommander then
+					if isFeature then
+						reloadTime = Spring.GetFeatureRulesParam(unitID, "postCaptureReload")
+					else
+						reloadTime = Spring.GetUnitRulesParam(unitID, "postCaptureReload")
+					end
+				end
+				reloadTime = reloadTime or tonumber(cp.post_capture_reload)
+				AddEntryToCells(localization.stats_reload .. ':', layer + 1, numformat (reloadTime/30,2) .. localization.acronyms_second, cells)
 			elseif show_reload and not bombletCount then
 				AddEntryToCells(localization.stats_reload .. ':', layer + 1, numformat (reloadtime,2) .. localization.acronyms_second, cells)
 			end
