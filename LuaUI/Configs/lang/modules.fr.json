@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Module d'assurance de récupération",
 	"module_resmodule_desc" : "Intègre des nanobots dans l'armure de ce commandant qui réagissent aux dégâts critiques, garantissant qu'une épave ressuscitable apparaîtra si le commandant meurt.",
 	"module_dronelord_name" : "Seigneur des drones",
-	"module_dronelord_desc" : "Améliore le fabricant de drones pour produire des modèles de meilleure qualité. Améliore considérablement la vitesse, la santé, les dégâts, le temps de rechargement et la portée de vue de tous les drones."
+	"module_dronelord_desc" : "Améliore le fabricant de drones pour produire des modèles de meilleure qualité. Améliore considérablement la vitesse, la santé, les dégâts, le temps de rechargement et la portée de vue de tous les drones.",
+	"module_capray_reload_name" : "Tableaux redondants",
+	"module_capray_reload_desc" : "La mise à niveau initiale réduit le temps de rechargement après capture de 12 à 8 secondes. Chaque mise à niveau supplémentaire divise ce temps par deux, le supprimant complètement au niveau 5."
 }

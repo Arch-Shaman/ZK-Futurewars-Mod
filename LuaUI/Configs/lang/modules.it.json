@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Modulo di garanzia del recupero",
 	"module_resmodule_desc" : "Integra nanobot nell'armatura di questo comandante che reagiscono ai danni critici, garantendo la generazione di un relitto resuscitabile in caso di morte del comandante.",
 	"module_dronelord_name": "Signore dei droni",
-"module_dronelord_desc": "Potenzia il fabbricante di droni per produrre modelli di qualità superiore. Migliora notevolmente velocità, salute, danni, tempi di ricarica e distanza visiva per tutti i droni."
+	"module_dronelord_desc": "Potenzia il fabbricante di droni per produrre modelli di qualità superiore. Migliora notevolmente velocità, salute, danni, tempi di ricarica e distanza visiva per tutti i droni.",
+	"module_capray_reload_name": "Array ridondanti",
+	"module_capray_reload_desc": "L'aggiornamento iniziale riduce il tempo di ricarica post-cattura da 12 secondi a 8 secondi. Ogni aggiornamento successivo dimezza il tempo di ricarica post-cattura, eliminandolo completamente al livello 5."
 }

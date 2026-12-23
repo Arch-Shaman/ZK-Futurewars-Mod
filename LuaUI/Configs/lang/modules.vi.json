@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Recovery Assurance Module",
 	"module_resmodule_desc" : "Embeds nanobots in this commander's armor that react to critical damage, guaranteeing a resurrectable wreck will spawn if the commander dies.",
 	"module_dronelord_name" : "Drone Lord",
-	"module_dronelord_desc" : "Upgrades the drone fabricator to produce higher quality models. Vastly improves speed, health, damage, reload times, and sight distance for all drones."
+	"module_dronelord_desc" : "Upgrades the drone fabricator to produce higher quality models. Vastly improves speed, health, damage, reload times, and sight distance for all drones.",
+	"module_capray_reload_name" : "Mảng dự phòng",
+	"module_capray_reload_desc" : "Nâng cấp ban đầu giảm thời gian tải lại sau khi chụp từ 12 giây xuống 8 giây. Mỗi lần nâng cấp bổ sung sẽ giảm thời gian tải lại sau khi chụp xuống một nửa, và loại bỏ hoàn toàn ở cấp độ 5."
 }

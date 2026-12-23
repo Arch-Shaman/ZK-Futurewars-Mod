@@ -234,5 +234,7 @@
 	"module_resmodule_name" : "恢复保障模块",
 	"module_resmodule_desc" : "该指挥官的装甲中嵌入纳米机器人，可对致命伤害做出反应，确保指挥官死亡后可复活的残骸。",
 	"module_dronelord_name" : "无人机领主",
-	"module_dronelord_desc" : "升级无人机制造商，生产更高质量的模型。大幅提升所有无人机的速度、生命值、伤害、装填时间和视距。"
+	"module_dronelord_desc" : "升级无人机制造商，生产更高质量的模型。大幅提升所有无人机的速度、生命值、伤害、装填时间和视距。",
+	"module_capray_reload_name" : "冗余阵列",
+	"module_capray_reload_desc" : "初始升级将捕获后重新加载时间从 12 秒缩短至 8 秒。每次后续升级都会将捕获后重新加载时间减半，并在 5 级时完全消除重新加载时间。"
 }

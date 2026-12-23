@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Módulo de Garantia de Recuperação",
 	"module_resmodule_desc" : "Incorpora nanorrobôs na armadura deste comandante que reagem a danos críticos, garantindo que um naufrágio ressuscitável seja gerado caso o comandante morra.",
 	"module_dronelord_name": "Senhor dos Drones",
-	"module_dronelord_desc": "Aprimora o fabricante de drones para produzir modelos de maior qualidade. Melhora significativamente a velocidade, a saúde, o dano, o tempo de recarga e a distância de visão de todos os drones."
+	"module_dronelord_desc": "Aprimora o fabricante de drones para produzir modelos de maior qualidade. Melhora significativamente a velocidade, a saúde, o dano, o tempo de recarga e a distância de visão de todos os drones.",
+	"module_capray_reload_name" : "Arrays Redundantes",
+	"module_capray_reload_desc" : "A atualização inicial reduz o tempo de recarga pós-captura de 12 segundos para 8 segundos. Cada atualização adicional reduz o tempo de recarga pós-captura pela metade, eliminando-o completamente no nível 5."
 }
