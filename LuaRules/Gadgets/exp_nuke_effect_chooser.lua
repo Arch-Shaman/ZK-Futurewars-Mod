@@ -25,7 +25,7 @@ local wantedList = {}
 for i = 1, #WeaponDefs do
 	local wd = WeaponDefs[i]
 	wcp=wd.customParams
-	Spring.Echo(wd.name, wcp.not_nuke)
+	-- Spring.Echo(wd.name, wcp.not_nuke)
 	--note that area of effect is radius, not diameter here!
 	if (wd.damageAreaOfEffect >= 800 and not wcp.not_nuke) then
 		nux[wd.id] = wd.damageAreaOfEffect
