@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Moduł Zapewnienia Odzyskania",
 	"module_resmodule_desc" : "Umieszcza nanoboty w pancerzu tego dowódcy, które reagują na krytyczne obrażenia, gwarantując, że w przypadku śmierci dowódcy pojawi się wrak nadający się do wskrzeszenia.",
 	"module_dronelord_name" : "Drone Lord",
-	"module_dronelord_desc" : "Ulepsza fabrykatora dronów, aby produkować modele wyższej jakości. Znacznie poprawia prędkość, zdrowie, obrażenia, czas przeładowania i zasięg widzenia dla wszystkich dronów."
+	"module_dronelord_desc" : "Ulepsza fabrykatora dronów, aby produkować modele wyższej jakości. Znacznie poprawia prędkość, zdrowie, obrażenia, czas przeładowania i zasięg widzenia dla wszystkich dronów.",
+	"module_capray_reload_name": "Macierze nadmiarowe",
+	"module_capray_reload_desc": "Pierwsze ulepszenie skraca czas przeładowania po przechwyceniu z 12 do 8 sekund. Każde kolejne ulepszenie skraca czas przeładowania po przechwyceniu o połowę, całkowicie go eliminując na poziomie 5."
 }

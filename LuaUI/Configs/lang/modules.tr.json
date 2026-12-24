@@ -233,5 +233,7 @@
 	"module_resmodule_name" : "Kurtarma Güvence Modülü",
 	"module_resmodule_desc" : "Bu komutanın zırhına kritik hasara tepki veren nanobotlar yerleştirir ve komutan ölürse yeniden diriltilebilir bir enkazın ortaya çıkmasını garanti eder.",
 	"module_dronelord_name" : "Drone efendisi",
-	"module_dronelord_desc" : "Drone üreticisini daha kaliteli modeller üretecek şekilde yükseltir. Tüm dronlar için hızı, sağlığı, hasarı, yeniden yükleme sürelerini ve görüş mesafesini büyük ölçüde iyileştirir."
+	"module_dronelord_desc" : "Drone üreticisini daha kaliteli modeller üretecek şekilde yükseltir. Tüm dronlar için hızı, sağlığı, hasarı, yeniden yükleme sürelerini ve görüş mesafesini büyük ölçüde iyileştirir.",
+	"module_capray_reload_name" : "Gereksiz Diziler",
+	"module_capray_reload_desc" : "İlk yükseltme, yakalama sonrası yeniden yükleme süresini 12 saniyeden 8 saniyeye düşürür. Her ek yükseltme, yakalama sonrası yeniden yükleme süresini yarıya indirir ve 5. seviyede tamamen ortadan kaldırır."
 }

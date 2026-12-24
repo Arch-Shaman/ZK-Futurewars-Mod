@@ -243,5 +243,7 @@
 	"module_resmodule_name" : "Recovery Assurance Module",
 	"module_resmodule_desc" : "Embeds nanobots in this commander's armor that react to critical damage, guaranteeing a resurrectable wreck will spawn if the commander dies.",
 	"module_dronelord_name" : "Drone Lord",
-	"module_dronelord_desc" : "Upgrades the drone fabricator to produce higher quality models. Vastly improves speed, health, damage, reload times, and sight distance for all drones."
+	"module_dronelord_desc" : "Upgrades the drone fabricator to produce higher quality models. Vastly improves speed, health, damage, reload times, and sight distance for all drones.",
+	"module_capray_reload_name" : "Redundant Arrays",
+	"module_capray_reload_desc" : "Initial upgrade reduces post capture reload time from 12 seconds to 8 seconds. Each additional upgrade cuts post capture reload time in half, completely removing it at level 5."
 }

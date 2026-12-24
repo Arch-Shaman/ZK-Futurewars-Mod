@@ -235,5 +235,7 @@
 	"module_resmodule_name" : "Wiederherstellungssicherungsmodul",
 	"module_resmodule_desc" : "Integriert Nanobots in die Rüstung dieses Kommandanten, die auf kritischen Schaden reagieren und so garantieren, dass beim Tod des Kommandanten ein wiederauferstehungsfähiges Wrack entsteht.",
 	"module_dronelord_name" : "Drohnenlord",
-	"module_dronelord_desc" : "Verbessert den Drohnenhersteller, um Modelle höherer Qualität zu produzieren. Verbessert Geschwindigkeit, Gesundheit, Schaden, Nachladezeit und Sichtweite aller Drohnen erheblich."
+	"module_dronelord_desc" : "Verbessert den Drohnenhersteller, um Modelle höherer Qualität zu produzieren. Verbessert Geschwindigkeit, Gesundheit, Schaden, Nachladezeit und Sichtweite aller Drohnen erheblich.",
+	"module_capray_reload_name" : "Redundante Arrays",
+	"module_capray_reload_desc" : "Das erste Upgrade reduziert die Nachladezeit nach der Datenerfassung von 12 auf 8 Sekunden. Jedes weitere Upgrade halbiert die Nachladezeit, bis sie auf Stufe 5 vollständig entfällt."
 }

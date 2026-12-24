@@ -393,6 +393,7 @@ local function SpawnStartUnit(teamID, playerID, isAI, bonusSpawn, notAtTheStartO
 		
 		if Spring.GetGameFrame() <= 1 then
 			Spring.SpawnCEG("gate", x, y, z)
+			GG.CustomExplosionLight("teleport_big_in", x, y, z, unitID)
 		end
 
 		if not bonusSpawn then

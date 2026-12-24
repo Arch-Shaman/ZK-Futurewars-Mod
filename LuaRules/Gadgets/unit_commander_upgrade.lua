@@ -132,10 +132,20 @@ local names = {
 	"Kalsarikannit moment",
 	"Captain obvious",
 	"Major stupidity",
+	-- Yet More Commander Names
+	"Not A Big Fan of the Government", -- helldivers meme
+	"I'm in danger",
+	"I'm THE danger",
+	"Fox in Sky", -- Ancient spring meme, made more PG
+	"Tax collector",
+	"China will not forget me!", -- CNC Generals voice line
+	"Lobster Catacombs", -- Ancient ZK meme
+	"Lobster Griller", -- Ancient zk meme (It's still going..)
 	-- Shamelessly stolen from Users --
 	"Ukraine BM", -- User: Ukraine
 	"ICE COLD BUT HOT", -- User: Ukraine
 	"StrikeFreedom", -- User: vesves
+	"Burning Fortress", -- User: yuuji333
 	"Yeye", -- User: Yeye77
 	"TEDIOUS SCROLLING", -- User: Kapy
 	"THE INEVITABLE END", -- User: Kapy
@@ -163,6 +173,8 @@ local names = {
 	"Superbuild", -- User: Saber
 	"smashy smashy robots", -- User: rifqifajarzain, but Shaman meme!
 	"Rifqi", -- User: rifqifajarzain
+	"Space Combat", -- User: Dasupahplayer
+	"Peperoncino", -- User: syuumu
 }
 
 local zombienames = {
@@ -287,7 +299,7 @@ for _, eud in pairs (UnitDefs) do
 	end
 end
 
-local commAreaShield = WeaponDefNames["shieldshield_cor_shield_small"]
+local commAreaShield = WeaponDefNames["1_commweapon_areashield"]
 
 local commAreaShieldDefID = {
 	maxCharge = commAreaShield.shieldPower,
@@ -375,10 +387,6 @@ local function ApplyWeaponData(unitID, weapon1, weapon2, shield, rangeMult, dama
 	end
 	--Spring.Echo("Chassis: " .. tostring(chassis))
 	weapon1 = weapon1 or GetCommanderChassisDefaultWeapon(chassis)
-	if string.find(weapon1, "commweapon_capray") or (weapon2 and string.find(weapon2, "commweapon_capray")) then
-		spSetUnitRulesParam(unitID, "postCaptureReload", WeaponDefNames["0_commweapon_capray"].customParams["post_capture_reload"] or 240, INLOS)
-		GG.MorphedMastermind(unitID)
-	end
 	if not weapon2 and spGetUnitRulesParam(unitID, "comm_level") > 2 then
 		weapon2 = GetCommanderChassisDefaultWeapon(chassis)
 	end
@@ -401,6 +409,8 @@ end
 
 local function ApplyModuleEffects(unitID, data, totalCost, images, chassis)
 	local ud = UnitDefs[spGetUnitDefID(unitID)]
+	local weaponname1 = data.weapon1 -- needed to prevent initialization failure
+	local weaponname2 = data.weapon2
 	spSetUnitRulesParam(unitID, "resurrectableCommander", 1, INLOS)
 	-- Update ApplyModuleEffectsFromUnitRulesParams if any non-unitRulesParams changes are made.
 	if data.speedMod or data.speedMalus then
@@ -443,9 +453,13 @@ local function ApplyModuleEffects(unitID, data, totalCost, images, chassis)
 			spRemoveUnitCmdDesc(unitID, onOffCmd)
 		end
 	end
+	if weaponname1 and (string.find(weaponname1, "commweapon_capray") or (weaponname2 and string.find(weapon2, "commweapon_capray"))) then
+		Spring.Echo("New reload time: " .. tostring(data.caprayreloadTime))
+		local reloadTime = data.caprayreloadTime or WeaponDefNames["0_commweapon_capray"].customParams["post_capture_reload"] or 240
+		spSetUnitRulesParam(unitID, "postCaptureReload", reloadTime, INLOS)
+		GG.MorphedMastermind(unitID)
+	end
 	if data.battery then
-		local weaponname1 = data.weapon1
-		local weaponname2 = data.weapon2
 		local efficiency = data.batteryefficiency or 1
 		local chargeRate = data.batteryrechargerate or 10
 		local chargeMax = data.batterymax or 300

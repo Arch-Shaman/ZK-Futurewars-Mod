@@ -275,7 +275,8 @@ if gadgetHandler:IsSyncedCode() then
 		
 		-- check damage (armourmod, range falloff) if enabled
 		local def = captureWeaponDefs[weaponID]
-		local newCaptureDamage = def.captureDamage
+		local bonusDamage = spGetUnitRulesParam(attackerID, "comm_damage_mult") or 1
+		local newCaptureDamage = def.captureDamage * bonusDamage
 		if def.scaleDamage then
 			newCaptureDamage = newCaptureDamage * (damage/def.baseDamage)
 		end
@@ -488,6 +489,8 @@ if gadgetHandler:IsSyncedCode() then
 		if controllers[unitID] == nil then
 			--Spring.Echo("Adding new mastermind.")
 			gadget:UnitCreated(unitID, unitDef, teamID, true)
+		else
+			controllers[unitID].postCaptureReload = Spring.GetUnitRulesParam(unitID, "postCaptureReload") -- refresh it.
 		end
 	end
 
@@ -516,6 +519,7 @@ if gadgetHandler:IsSyncedCode() then
 		if controllers[unitID] and morphedTo then
 			--Spring.Echo("Moving mastermind!")
 			controllers[morphedTo] = controllers[unitID]
+			controllers[morphedTo].postCaptureReload = Spring.GetUnitRulesParam(morphedTo, "postCaptureReload")
 			local unitByID = controllers[unitID].unitByID
 			local i = 1
 			while i <= unitByID.count do -- update this.
